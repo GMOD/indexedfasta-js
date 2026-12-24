@@ -172,3 +172,9 @@ test('IndexedFasta throws clear error for FAI with LINEBASES=0 (missing trailing
     /Invalid FAI index.*LINEBASES is 0.*trailing newline/,
   )
 })
+
+test('parseSmallFasta skips whitespace between > and the id, as samtools does', () => {
+  expect(parseSmallFasta('>  seq1 first\nACGT\n')).toEqual([
+    { id: 'seq1', description: 'first', sequence: 'ACGT' },
+  ])
+})

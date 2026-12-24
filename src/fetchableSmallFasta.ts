@@ -37,7 +37,7 @@ export function parseSmallFasta(text: string): SmallFastaEntry[] {
     .filter(t => /\S/.test(t))
     .map(entryText => {
       const [defLine, ...seqLines] = entryText.split(/\r?\n/)
-      const [id, ...description] = defLine!.split(/\s+/)
+      const [id, ...description] = defLine!.trimStart().split(/\s+/)
       const sequence = seqLines.join('').replaceAll(/\s/g, '')
       return {
         id: id!,
