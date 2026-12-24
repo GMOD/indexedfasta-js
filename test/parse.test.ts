@@ -178,3 +178,11 @@ test('parseSmallFasta skips whitespace between > and the id, as samtools does', 
     { id: 'seq1', description: 'first', sequence: 'ACGT' },
   ])
 })
+
+test('a failed FetchableSmallFasta read rejects only when awaited', async () => {
+  const fasta = new FetchableSmallFasta({ path: 'test/data/missing.fa' })
+  // give an unhandled rejection time to surface
+  await new Promise(resolve => setTimeout(resolve, 100))
+  await expect(fasta.getSequenceNames()).rejects.toThrow(/ENOENT/)
+  await expect(fasta.fetch('a', 0, 1)).rejects.toThrow(/ENOENT/)
+})

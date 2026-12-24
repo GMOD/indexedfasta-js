@@ -63,6 +63,9 @@ export class FetchableSmallFasta {
     this.data = filehandle
       .readFile()
       .then(buffer => parseSmallFasta(decoder.decode(buffer)))
+    // the read starts before anyone awaits it: a failure reaches callers of
+    // `data`, and must not crash the process as an unhandled rejection first
+    this.data.catch(() => undefined)
   }
 
   private getIndexed() {
