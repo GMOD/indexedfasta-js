@@ -2,7 +2,8 @@
 
 All coordinates are UCSC standard 0-based half-open.
 
-Every method takes an optional trailing `opts: { signal?: AbortSignal }`.
+Every `IndexedFasta` and `BgzipIndexedFasta` method takes an optional trailing
+`opts: { signal?: AbortSignal }`.
 
 ## `IndexedFasta`
 
