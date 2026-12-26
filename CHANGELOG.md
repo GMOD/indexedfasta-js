@@ -1,3 +1,21 @@
+## [5.0.15](https://github.com/GMOD/indexedfasta-js/compare/v5.0.14...v5.0.15) (2026-12-26)
+
+### Chores
+
+- Drop persisted checkout credentials and the publish job's cache ([52e2aaa](https://github.com/GMOD/indexedfasta-js/commit/52e2aaa7ae28d81002c210000d4e3041e593af58))
+
+### Documentation
+
+- Trusted publishing adds provenance without a --provenance flag ([b2cd88d](https://github.com/GMOD/indexedfasta-js/commit/b2cd88d543bf7719babf0e099e79a80d31399c6b))
+- Npm trust needs --allow-publish and npm 11.15 ([002c657](https://github.com/GMOD/indexedfasta-js/commit/002c6576aaceff21f8da5f80d42e177c30708b02))
+- FetchableSmallFasta methods take no signal ([9353e06](https://github.com/GMOD/indexedfasta-js/commit/9353e061298a3dce6386cb170113d2ebc65ef71c))
+
+### Other Changes
+
+- Bump deps, drop unused dev deps and stale ignores ([3e1c44a](https://github.com/GMOD/indexedfasta-js/commit/3e1c44adc034c47dea1197cabcf0a72cac215616))
+- An id after spaces (">  seq1") was read as "", not seq1 ([7c40a14](https://github.com/GMOD/indexedfasta-js/commit/7c40a140cb1a838cd50d7ec437134a1e0c08d66d))
+- A failed read crashed Node if nothing had awaited it yet ([e2b6a89](https://github.com/GMOD/indexedfasta-js/commit/e2b6a8967d5990178eba7fbf4a73d9e614918c6f))
+
 ## [5.0.14](https://github.com/GMOD/indexedfasta-js/compare/v5.0.13...v5.0.14) (2026-10-27)
 
 ### Documentation
